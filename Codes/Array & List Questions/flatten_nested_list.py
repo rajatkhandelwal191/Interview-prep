@@ -1,12 +1,15 @@
 def flatten_list(arr: list) -> list:
-    # Recursive depth-first traversal to unpack arbitrarily nested lists
+    # Flatten Nested List: Convert a list with arbitrary levels of nested sublists
+    # (e.g. [[1, 2], [3, [4, 5]], 6]) into a single 1D list ([1, 2, 3, 4, 5, 6]).
     flat = []
 
     for item in arr:
         if isinstance(item, list):
-            # Recursively flatten sublist and extend result
+            # `item` is itself a list, so recursively flatten it first, then use `extend`
+            # to add all of its unpacked elements into `flat` (instead of `append`, which would keep it nested).
             flat.extend(flatten_list(item))
         else:
+            # `item` is a single non-list value (base case), so add it directly to `flat`.
             flat.append(item)
 
     return flat
