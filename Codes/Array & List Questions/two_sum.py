@@ -1,11 +1,18 @@
 def two_sum(arr: list[int], target: int) -> list[int]:
-    # Hash map storing {number: index} for fast O(1) complement lookup
+    # Two Sum problem: Given an array of integers and a target,
+    # return the indices of the two numbers that add up to `target`.
+    #
+    # `seen` is a hash map storing {number: index} for numbers we've already visited.
     seen = {}
 
     for i, num in enumerate(arr):
+        # `complement` is the number we need to pair with `num` to reach `target` (num + complement == target).
         complement = target - num
+        # If we've already seen `complement` earlier in the array, we found our pair!
         if complement in seen:
             return [seen[complement], i]
+        # Otherwise, store `num` and its index `i` so a future number can pair with it.
+        # (We store it *after* checking so a number doesn't pair with itself.)
         seen[num] = i
 
     return []
