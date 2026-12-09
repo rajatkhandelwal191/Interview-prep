@@ -63,6 +63,13 @@ df = pd.DataFrame(raw_data)
 # 2) Streamlit app chalane par (`streamlit run app.py`) `st.write()` / `st.dataframe()` se browser UI mein render hota hai.
 print("Initial DataFrame shape:", df.shape)
 print("Missing values per column before handling:\n", df.isna().sum())
+# Tentative Output (Step A):
+# Initial DataFrame shape: (12, 4)
+# Missing values per column before handling:
+# review_text       1
+# price             2
+# rating            1
+# is_recommended    0
 
 
 # =====================================================================
@@ -75,6 +82,8 @@ df = df.dropna(subset=["is_recommended"]).copy()
 # Yahan 'review_text' ke None ko empty string "" se fill kiya taaki text column clean rahe.
 # Alternative: Agar bohot saare rows mein text missing ho toh un rows ko `dropna(subset=["review_text"])` se hata sakte hain.
 df["review_text"] = df["review_text"].fillna("")
+# Tentative Output (Step B):
+# df still has 12 rows; `review_text` row 2 becomes "". `price` (2 NaNs) and `rating` (1 NaN) are handled in Step E's Pipeline.
 
 # Numeric columns ('price', 'rating') ke liye:
 # Hum unhe Pipeline ke andar `SimpleImputer(strategy="median")` se bharenge.
@@ -107,6 +116,8 @@ def clean_text_basic(text: str) -> str:
     return text
 
 df["clean_review"] = df["review_text"].apply(clean_text_basic)
+# Tentative Output (Step C):
+# Adds `clean_review` column, e.g. "Awesome battery life and fast charging" -> "awesome battery life fast charging" (or lowercased if NLTK isn't downloaded).
 
 
 # =====================================================================
@@ -121,6 +132,8 @@ y = df["is_recommended"]
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
+# Tentative Output (Step D):
+# X_train: (9, 3), X_test: (3, 3), y_train: (9,), y_test: (3,) -> 2 zeros and 1 one in y_test due to stratify=y.
 
 
 # =====================================================================
@@ -157,6 +170,9 @@ y_pred = rf_pipeline.predict(X_test)
 acc = accuracy_score(y_test, y_pred)
 print(f"Test Accuracy: {acc:.2f}")
 print("Classification Report:\n", classification_report(y_test, y_pred, zero_division=0))
+# Tentative Output (Step E):
+# Test Accuracy: 1.00 (or 0.67 if 1 of the 3 test rows is misclassified)
+# Classification Report: precision/recall/f1-score for class 0 (support=2) and class 1 (support=1).
 
 
 # =====================================================================
@@ -196,3 +212,6 @@ sample_new = pd.DataFrame({
     "rating": [4.2],
 })
 print("New sample prediction (1=Yes, 0=No):", rf_pipeline.predict(sample_new)[0])
+# Tentative Output (Step F):
+# Browser UI (`streamlit run ml_code.py`) renders DataFrame table, Plotly scatter chart, and Seaborn boxplot.
+# Console: New sample prediction (1=Yes, 0=No): 1
