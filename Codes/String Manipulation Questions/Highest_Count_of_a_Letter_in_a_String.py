@@ -1,6 +1,5 @@
 # Approach: Use a hash map (Python dictionary or collections.Counter) to count the frequency of each character in a single pass, then find the maximum count.
 
-from collections import Counter
 
 s = "aabbbcccdddcea"
 
