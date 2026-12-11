@@ -5,6 +5,9 @@ def two_sum(arr: list[int], target: int) -> list[int]:
     # `seen` is a hash map storing {number: index} for numbers we've already visited.
     seen = {}
 
+    # `enumerate(arr)` gives BOTH the index `i` and the value `num` on each loop step
+    # (e.g., for [2, 7, 11], it yields (0, 2), then (1, 7), then (2, 11))
+    # so we don't need `range(len(arr))` and `arr[i]`.
     for i, num in enumerate(arr):
         # `complement` is the number we need to pair with `num` to reach `target` (num + complement == target).
         complement = target - num

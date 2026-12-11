@@ -1,5 +1,8 @@
 def find_second_largest(arr: list[int]) -> int | float | None:
-    # Track largest and second largest unique numbers in a single pass
+    # Why `float("-inf")` (negative infinity)?
+    # It is smaller than ANY possible number (even negative numbers like [-10, -5, -2]).
+    # If we started at `0`, an array of negative numbers would fail because 0 > -5.
+    # Also, at the end we check `second != float("-inf")` to know if a second largest was ever found.
     first = second = float("-inf")
 
     for num in arr:

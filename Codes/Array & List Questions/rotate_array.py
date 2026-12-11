@@ -25,5 +25,5 @@ def rotate_right(arr: list[int], k: int) -> list[int]:
     # Time Complexity: O(n) -> Each element is swapped at most twice across the three reversals.
     # Space Complexity: O(1) -> Rotates in-place without allocating a sliced copy of the list.
 
-
+# here 2 means like rotate  from right sideby 2
 print(rotate_right([1, 2, 3, 4, 5], 2))  # [4, 5, 1, 2, 3]
